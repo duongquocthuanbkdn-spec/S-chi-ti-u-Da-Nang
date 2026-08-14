@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Sổ Chi Tiêu Chung — Đà Nẵng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B2420;
+    --ink-soft:#867A6C;
+    --cream:#FAF3E8;
+    --card:#FFFFFF;
+    --gold:#C97A25;
+    --gold-dim:#EBD3AE;
+    --sage:#3F6E52;
+    --sage-bg:#E4EFE6;
+    --red:#B14330;
+    --red-bg:#F6E4DF;
+    --line:#E7DCC9;
+    --focus:#1C6DD0;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.5;overflow-x:hidden;}
+  .app{max-width:1040px;margin:0 auto;padding:0 16px 60px;}
+  button, input, select{font-family:inherit;}
+  a{color:var(--gold);}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+
+  header{
+    background:linear-gradient(135deg,#2B2420 0%,#42352A 100%);
+    color:#fff;
+    margin:0 -16px 22px;
+    padding:28px 16px 20px;
+    border-bottom:5px solid var(--gold);
+  }
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 8px;}
+  header h1{font-family:'Fraunces',serif;font-size:26px;font-weight:700;margin:0 0 8px;}
+  header p{margin:0;color:#D9D0C3;font-size:13.5px;max-width:600px;line-height:1.55;}
+
+  nav.tabs{
+    display:flex;gap:2px;margin-bottom:18px;border-bottom:2px solid var(--line);
+    overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;scrollbar-width:thin;
+  }
+  nav.tabs button{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+    background:none;border:none;padding:12px 14px;color:var(--ink-soft);
+    cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;
+    min-height:44px;flex:0 0 auto;
+  }
+  nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold);}
+  nav.tabs button:hover{color:var(--ink);}
+
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);padding:14px;min-width:0;}
+  .kpi .label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px;}
+  .kpi .value{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;color:var(--ink);word-break:break-word;}
+
+  h2.section-title{font-family:'Fraunces',serif;font-size:18px;color:var(--ink);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line);}
+
+  .month-picker{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+  .month-picker label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+  .month-picker select{font-size:15px;padding:9px 10px;border:1px solid #D8CBB2;background:#FFFEFB;min-height:44px;}
+  .month-status{font-size:12.5px;padding:4px 10px;border-radius:12px;font-weight:600;}
+  .month-status.open{background:var(--sage-bg);color:var(--sage);}
+  .month-status.closed{background:var(--red-bg);color:var(--red);}
+
+  .card{background:var(--card);border:1px solid var(--line);padding:16px;margin-bottom:20px;}
+  .form-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+  .field.span2{grid-column:span 2;}
+  .field.span3{grid-column:span 3;}
+  .field.span6{grid-column:span 6;}
+  .field label{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+  input,select{font-size:15px;padding:10px 9px;border:1px solid #D8CBB2;background:#FFFEFB;color:var(--ink);min-height:44px;width:100%;}
+  input:focus,select:focus{border-color:var(--gold);}
+  .btn{font-family:'Inter',sans-serif;font-weight:700;font-size:14px;background:var(--gold);color:#fff;border:none;padding:11px 18px;cursor:pointer;border-radius:4px;min-height:44px;}
+  .btn:hover{background:#AC6A1E;}
+  .btn:disabled{background:#D8CBB2;cursor:not-allowed;}
+  .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink-soft);}
+  .btn.ghost:hover{border-color:var(--red);color:var(--red);}
+  .btn.small{padding:7px 12px;font-size:12.5px;min-height:36px;}
+  .btn.secondary{background:var(--sage);}
+  .btn.secondary:hover{background:#335C42;}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;}
+
+  .participants-box{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0;}
+  .participants-box label{
+    display:flex;align-items:center;gap:5px;font-size:13.5px;min-height:38px;
+    border:1px solid #D8CBB2;padding:5px 12px;border-radius:20px;cursor:pointer;background:#FFFEFB;
+  }
+  .participants-box input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px;}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  thead th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);text-align:left;padding:8px;border-bottom:2px solid var(--line);}
+  tbody td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tbody tr:hover{background:#FBF7EF;}
+  td.num,th.num{text-align:right;font-family:'IBM Plex Mono',monospace;}
+  .tfoot-row td{font-weight:700;border-top:2px solid var(--ink);border-bottom:none;background:#F5EEDF;}
+  .empty-state{padding:22px 10px;text-align:center;color:var(--ink-soft);font-size:13.5px;}
+  .icon-btn{background:none;border:1px solid var(--line);color:var(--ink-soft);cursor:pointer;font-size:13px;line-height:1;padding:7px 9px;border-radius:4px;min-height:36px;min-width:36px;}
+  .icon-btn:hover{border-color:var(--gold);color:var(--ink);}
+  .icon-btn.danger:hover{border-color:var(--red);color:var(--red);}
+  .note{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+  .table-scroll{overflow-x:auto;}
+  .status-msg{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--sage);margin-bottom:10px;min-height:18px;}
+  .status-msg.err{color:var(--red);}
+  .warn-box{background:#FBF0DD;border:1px solid var(--gold-dim);padding:12px 14px;font-size:13px;color:#6B4A16;margin-bottom:16px;border-radius:4px;line-height:1.5;}
+  .warn-box.soft{background:#F3F0EA;border-color:var(--line);color:var(--ink-soft);}
+  .members-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .member-chip{display:flex;align-items:center;gap:8px;background:#FFFEFB;border:1px solid var(--line);padding:7px 12px;border-radius:20px;font-size:13.5px;font-weight:500;}
+  .member-chip button{background:none;border:none;color:var(--ink-soft);cursor:pointer;font-size:14px;min-height:28px;}
+  .pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12.5px;font-weight:600;font-family:'IBM Plex Mono',monospace;white-space:nowrap;}
+  .pill.pos{background:var(--sage-bg);color:var(--sage);}
+  .pill.neg{background:var(--red-bg);color:var(--red);}
+  .pill.zero{background:#EFEAE0;color:var(--ink-soft);}
+  .toast{
+    position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+    background:var(--ink);color:#fff;padding:12px 16px;border-radius:6px;
+    font-size:13.5px;display:flex;gap:12px;align-items:center;z-index:50;
+    box-shadow:0 6px 18px rgba(0,0,0,.25); max-width:92vw;
+  }
+  .toast button{background:var(--gold);border:none;color:#fff;padding:6px 12px;border-radius:4px;font-weight:700;cursor:pointer;min-height:36px;}
+  footer.foot{margin-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .chart-wrap{overflow-x:auto;}
+  .bar-chart{display:flex;align-items:flex-end;gap:14px;height:200px;padding:10px 6px 0;min-width:520px;}
+  .bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:44px;}
+  .bar{width:100%;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px;}
+  .bar-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);text-align:center;}
+  .bar-value{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink);}
+  .transfer-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+  .transfer-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#FBF7EF;border:1px solid var(--line);border-radius:4px;flex-wrap:wrap;}
+  .transfer-item .who{font-weight:600;}
+  .transfer-item .amt{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--gold);}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .search-row .field{flex:1;min-width:160px;}
+
+  /* Mobile card view for tables */
+  @media(max-width:640px){
+    .table-scroll table, .table-scroll thead, .table-scroll tbody, .table-scroll th, .table-scroll td, .table-scroll tr{display:block;}
+    .table-scroll thead{position:absolute;left:-9999px;top:-9999px;}
+    .table-scroll tbody tr{margin-bottom:10px;border:1px solid var(--line);border-radius:6px;padding:10px;background:#FFFEFB;}
+    .table-scroll tbody tr:hover{background:#FBF7EF;}
+    .table-scroll tbody td{border:none;padding:4px 0;text-align:left !important;font-size:14px;}
+    .table-scroll tbody td[data-label]:before{
+      content:attr(data-label);display:block;font-family:'IBM Plex Mono',monospace;
+      font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:2px;
+    }
+    .table-scroll tbody td.actions-cell{display:flex;gap:8px;margin-top:6px;}
+    .tfoot-row{display:block;border-top:2px solid var(--ink);padding:8px 0;}
+  }
+  @media(max-width:640px){
+    .kpis{grid-template-columns:1fr 1fr;}
+    .form-grid{grid-template-columns:1fr 1fr;}
+    .field.span2,.field.span3,.field.span6{grid-column:span 2;}
+    body{font-size:14px;}
+    header h1{font-size:22px;}
+  }
+  @media(max-width:400px){
+    .kpis{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <p class="eyebrow">Nhóm nấu ăn chung — Đà Nẵng</p>
+    <h1>Sổ Chi Tiêu Chung</h1>
+    <p>Mỗi tháng tính riêng. Ai chi ghi lại, hệ thống tự chia đều và gợi ý ai cần chuyển cho ai cuối tháng.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Điều hướng chính">
+    <button role="tab" id="tabbtn-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">Tổng quan</button>
+    <button role="tab" id="tabbtn-log" aria-controls="panel-log" aria-selected="false" data-tab="log">Ghi khoản chi</button>
+    <button role="tab" id="tabbtn-settlement" aria-controls="panel-settlement" aria-selected="false" data-tab="settlement">Quyết toán tháng</button>
+    <button role="tab" id="tabbtn-stats" aria-controls="panel-stats" aria-selected="false" data-tab="stats">Thống kê</button>
+    <button role="tab" id="tabbtn-members" aria-controls="panel-members" aria-selected="false" data-tab="members">Thành viên</button>
+  </nav>
+
+  <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+
+  <!-- OVERVIEW -->
+  <section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tabbtn-overview">
+    <div class="month-picker">
+      <label for="ovMonth">Tháng</label>
+      <select id="ovMonth"></select>
+      <span class="month-status" id="ovMonthStatus"></span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="label">Tổng chi tháng</div><div class="value" id="kpiTotal">—</div></div>
+      <div class="kpi"><div class="label">Số khoản chi</div><div class="value" id="kpiCount">—</div></div>
+      <div class="kpi"><div class="label">Số người tham gia</div><div class="value" id="kpiMembers">—</div></div>
+      <div class="kpi"><div class="label">TB mỗi người phải chịu</div><div class="value" id="kpiAvg">—</div></div>
+    </div>
+
+    <div id="ovWarnBox"></div>
+
+    <h2 class="section-title">Bảng cân đối tháng này</h2>
+    <div class="table-scroll">
+      <table id="balanceTable">
+        <thead><tr><th>Thành viên</th><th class="num">Đã trả</th><th class="num">Phần phải chịu</th><th class="num">Chênh lệch</th><th>Kết luận</th></tr></thead>
+        <tbody id="balanceBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- LOG -->
+  <section class="panel" id="panel-log" role="tabpanel" aria-labelledby="tabbtn-log">
+    <div class="card">
+      <h2 class="section-title" style="border:none;margin-bottom:12px;" id="formTitle">Ghi khoản chi mới</h2>
+      <form id="entryForm" novalidate>
+        <input type="hidden" id="editingId" value="">
+        <div class="form-grid">
+          <div class="field"><label for="fDate">Ngày</label><input type="date" id="fDate" required></div>
+          <div class="field span2"><label for="fContent">Nội dung</label><input type="text" id="fContent" placeholder="VD: Đi chợ" required maxlength="200"></div>
+          <div class="field"><label for="fPayer">Người trả</label><select id="fPayer" required></select></div>
+          <div class="field"><label for="fAmount">Số tiền (VNĐ)</label><input type="number" id="fAmount" min="1" step="1" placeholder="0" required></div>
+          <div class="field"><button type="submit" class="btn" id="submitBtn">Lưu khoản chi</button></div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label id="participantsLabel">Người tham gia</label>
+          <div class="participants-box" id="fParticipants" role="group" aria-labelledby="participantsLabel"></div>
+        </div>
+        <div class="form-grid" style="margin-top:10px;">
+          <div class="field span3"><label for="fNote">Ghi chú</label><input type="text" id="fNote" maxlength="300" placeholder="Không bắt buộc"></div>
+          <div class="field"><button type="button" class="btn ghost" id="cancelEditBtn" style="display:none;">Hủy sửa</button></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" style="border:none;margin-bottom:12px;">Danh sách khoản chi</h2>
+      <div class="search-row">
+        <div class="field">
+          <label for="logMonthFilter">Lọc theo tháng</label>
+          <select id="logMonthFilter"><option value="all">Tất cả</option></select>
+        </div>
+        <div class="field">
+          <label for="logSearch">Tìm theo nội dung / người trả</label>
+          <input type="text" id="logSearch" placeholder="Nhập từ khóa…">
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Ngày</th><th>Nội dung</th><th>Người trả</th><th>Tham gia</th><th class="num">Số tiền</th><th>Sửa/Xóa</th></tr></thead>
+          <tbody id="logBody"></tbody>
+          <tfoot><tr class="tfoot-row"><td colspan="4">Tổng</td><td class="num" id="logTotal">0</td><td></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTLEMENT -->
+  <section class="panel" id="panel-settlement" role="tabpanel" aria-labelledby="tabbtn-settlement">
+    <div class="month-picker">
+      <label for="stMonth">Tháng</label>
+      <select id="stMonth"></select>
+      <span class="month-status" id="stMonthStatus"></span>
+    </div>
+
+    <div id="stWarnBox"></div>
+
+    <div class="card">
+      <h2 class="section-title" style="border:none;margin-bottom:12px;">1. Tổng chi tháng</h2>
+      <div class="value" id="stTotal" style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;">—</div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" style="border:none;margin-bottom:12px;">2. Chi tiết từng thành viên</h2>
+      <div class="table-scroll">
+        <table id="stDetailTable">
+          <thead><tr><th>Thành viên</th><th class="num">Đã trả</th><th class="num">Phần phải chịu</th><th class="num">Chênh lệch</th></tr></thead>
+          <tbody id="stDetailBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" style="border:none;margin-bottom:12px;">3. Gợi ý chuyển khoản</h2>
+      <ul class="transfer-list" id="transferList"></ul>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost" id="copySettlementBtn">Sao chép kết quả quyết toán</button>
+      <button class="btn secondary" id="closeMonthBtn">Đánh dấu tháng đã chốt</button>
+      <button class="btn ghost" id="reopenMonthBtn" style="display:none;">Mở lại tháng</button>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="panel" id="panel-stats" role="tabpanel" aria-labelledby="tabbtn-stats">
+    <div class="card">
+      <h2 class="section-title" style="border:none;margin-bottom:12px;">Tổng chi theo tháng</h2>
+      <div class="chart-wrap"><div class="bar-chart" id="barChart"></div></div>
+    </div>
+    <div class="card">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Tháng</th><th class="num">Tổng chi thực tế</th><th class="num">Số khoản chi</th><th class="num">TB mỗi người</th></tr></thead>
+          <tbody id="statsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="panel" id="panel-members" role="tabpanel" aria-labelledby="tabbtn-members">
+    <div class="card">
+      <h2 class="section-title" style="border:none;margin-bottom:12px;">Danh sách thành viên</h2>
+      <div class="members-list" id="membersList"></div>
+      <form id="memberForm" class="form-grid">
+        <div class="field span2"><label for="newMemberName">Thêm thành viên mới</label><input type="text" id="newMemberName" placeholder="VD: Bảo" maxlength="60"></div>
+        <div class="field"><button type="submit" class="btn">+ Thêm</button></div>
+      </form>
+      <p class="note">Xóa thành viên khỏi danh sách không xóa các khoản chi cũ có tên họ — lịch sử vẫn giữ nguyên.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" style="border:none;margin-bottom:12px;">Sao lưu &amp; khôi phục</h2>
+      <div class="btn-row">
+        <button class="btn ghost" id="exportJsonBtn">Xuất JSON</button>
+        <button class="btn ghost" id="exportCsvBtn">Xuất CSV</button>
+        <label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer;">
+          Nhập lại từ file sao lưu
+          <input type="file" id="importFile" accept=".json,.csv" style="display:none;">
+        </label>
+      </div>
+      <p class="note">Nhập lại từ file sẽ <strong>thay thế toàn bộ</strong> dữ liệu hiện tại. Bạn nên xuất JSON trước để lưu lại bản hiện tại.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="note">Dữ liệu lưu ngay trên trình duyệt này (localStorage). Xuất JSON định kỳ để sao lưu.</div>
+    <button class="btn ghost small" id="resetAllBtn">Xóa toàn bộ &amp; nạp lại dữ liệu gốc</button>
+  </footer>
+</div>
+
+<div id="toastHost"></div>
+
+<script>
+'use strict';
+const SEED_ENTRIES = [{"date": "2026-01-05", "content": "Thuần đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 1500000, "note": "Thuần đi chợ hết 1,5tr"}, {"date": "2026-01-05", "content": "Đi xe", "payer": "", "participants": ["Thuần", "Thảo"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-01-07", "content": "Trang mua đồ đem ra", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 190002, "note": "Chả cá 150k, mua đồ nấu canh chua, ổ qua 40k"}, {"date": "2026-01-07", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-01-08", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-01-09", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-01-10", "content": "Đi chợ (có ăn trưa)", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 169998, "note": "Giá chua, đậu khuôn, cá hố 170k"}, {"date": "2026-01-10", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-01-12", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-01-12", "content": "Ăn trưa", "payer": "", "participants": ["Kỳ", "Thuần", "Sếp Thường", "Sếp Vương"], "amount": 264000, "note": ""}, {"date": "2026-01-13", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 25998, "note": "thơm cà 26k"}, {"date": "2026-01-14", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "Xe a kỳ"}, {"date": "2026-01-14", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 34998, "note": "Rau cải, dưa leo 35k"}, {"date": "2026-01-16", "content": "Đi xe", "payer": "", "participants": ["Thuần", "Thảo"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-01-19", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-01-21", "content": "Đi xe", "payer": "", "participants": ["Kỳ", "Thuần"], "amount": 150000, "note": "Xe trang"}, {"date": "2026-01-21", "content": "Đi chợ ăn bún măng vịt", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 280002, "note": "Mua vịt, bún, măng 280k"}, {"date": "2026-01-23", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 298998, "note": ""}, {"date": "2026-01-23", "content": "Ăn chiều", "payer": "", "participants": ["Sếp Thường"], "amount": 73000, "note": ""}, {"date": "2026-01-26", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-01-28", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 298998, "note": ""}, {"date": "2026-01-29", "content": "Ăn trưa", "payer": "", "participants": ["Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 232000, "note": ""}, {"date": "2026-01-30", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 238998, "note": ""}, {"date": "2026-01-30", "content": "Xe a kỳ", "payer": "", "participants": ["Trang"], "amount": 1100000, "note": ""}, {"date": "2026-02-02", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-02-02", "content": "Ăn trưa chay", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 318000, "note": ""}, {"date": "2026-02-03", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-02-03", "content": "Ăn trưa quán", "payer": "", "participants": ["Trang", "Kỳ", "Thuần"], "amount": 90000, "note": ""}, {"date": "2026-02-04", "content": "Đi xe", "payer": "", "participants": ["Trang", "Kỳ", "Thuần"], "amount": 240000, "note": "đặt xe dịch vụ, trang trả"}, {"date": "2026-02-04", "content": "Đi chợ mua rau, dưa leo", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 34998, "note": ""}, {"date": "2026-02-05", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 315426, "note": "cơm hộp"}, {"date": "2026-02-06", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 250998, "note": "cơm hộp"}, {"date": "2026-02-09", "content": "Đi xe", "payer": "", "participants": ["Kỳ", "Thuần", "Thảo"], "amount": 150000, "note": "Xe Trang"}, {"date": "2026-02-10", "content": "Đi xe", "payer": "", "participants": ["Kỳ", "Thuần"], "amount": 100000, "note": "Xe Trang"}, {"date": "2026-02-11", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 271998, "note": ""}, {"date": "2026-02-12", "content": "Ăn trưa", "payer": "", "participants": ["Kỳ", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 154000, "note": ""}, {"date": "2026-02-23", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-02-24", "content": "Đi xe", "payer": "", "participants": ["Kỳ", "Thuần"], "amount": 100000, "note": "Xe trang"}, {"date": "2026-02-24", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Sếp Thường", "Sếp Vương"], "amount": 200000, "note": "mua cá, đồ nấu canh chua, trứng gà, ô qua, đậu khuôn"}, {"date": "2026-05-25", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 210000, "note": "Mua rau, cà chua 40k, tôm thịt, cá cơm, bí đao 170k"}, {"date": "2026-05-25", "content": "Đi xe", "payer": "", "participants": ["Kỳ", "Thuần"], "amount": 100000, "note": "Xe trang"}, {"date": "2026-05-25", "content": "Xe a kỳ", "payer": "", "participants": ["Trang"], "amount": 350000, "note": ""}, {"date": "2026-03-02", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-03-02", "content": "Đi chợ ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 345000, "note": "Đi chợ hết 345k"}, {"date": "2026-03-03", "content": "Đi chợ ăn trưa (ăn chay)", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 190002, "note": "Đi chợ hết 190k"}, {"date": "2026-03-03", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-03-04", "content": "Ăn trưa", "payer": "", "participants": ["Thuần", "Sếp Thường", "Sếp Vương"], "amount": 209001, "note": ""}, {"date": "2026-03-05", "content": "Đi chợ ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 270000, "note": "Đi chợ hết 270k"}, {"date": "2026-03-06", "content": "Ăn trưa", "payer": "", "participants": ["Kỳ", "Thuần", "Sếp Thường"], "amount": 162999, "note": ""}, {"date": "2026-03-06", "content": "Mua gạo, gia vị", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 120000, "note": "Thuần mua"}, {"date": "2026-03-09", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-03-09", "content": "Đi chợ ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 201000, "note": "Đi chợ hết 201k"}, {"date": "2026-03-10", "content": "Đi chợ ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 265002, "note": "Đi chợ hết 265k"}, {"date": "2026-03-11", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-03-11", "content": "Đi chợ ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 210000, "note": "Đi chợ hết 210k"}, {"date": "2026-03-12", "content": "Ẳn tiệm", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo"], "amount": 170000, "note": "A Kỳ trả"}, {"date": "2026-03-13", "content": "Đi chợ ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Sếp Thường", "Sếp Vương"], "amount": 272000, "note": "Đi chợ hết 272k"}, {"date": "2026-03-16", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 210000, "note": "xe a kỳ"}, {"date": "2026-03-16", "content": "Đi chợ ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 241998, "note": "Đi chợ hết 242k"}, {"date": "2026-03-16", "content": "Thuần mua nước mắm, bún, bánh tráng, hạt nêm, dầu ăn", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 154998, "note": "Thuần mua"}, {"date": "2026-03-17", "content": "Đi chợ mua đồ ăn", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Sếp Thường", "Sếp Vương"], "amount": 205000, "note": "Đi chợ hết 205k"}, {"date": "2026-03-18", "content": "Đi chợ mua đồ ăn", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 133998, "note": "Đi chợ hết 133k"}, {"date": "2026-03-18", "content": "Thuần mua tiêu", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 55998, "note": "Thuần mua"}, {"date": "2026-03-20", "content": "Đi xe dịch vụ (bao xe)", "payer": "", "participants": ["Trang", "Kỳ", "Thuần"], "amount": 330000, "note": "Trang trả"}, {"date": "2026-03-20", "content": "Ẳn tiệm", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 199998, "note": ""}, {"date": "2026-03-23", "content": "Đi xe", "payer": "", "participants": ["Thuần", "Thảo"], "amount": 140000, "note": "xe a kỳ"}, {"date": "2026-03-24", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 70000, "note": "xe a kỳ"}, {"date": "2026-03-24", "content": "Đi chợ mua đồ ăn", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 361998, "note": "Thịt gà 172k, cá 190k"}, {"date": "2026-03-24", "content": "Mua 10kg gạo", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 165000, "note": ""}, {"date": "2026-03-25", "content": "Đi chợ mua đồ ăn (mua dưa cải, rau luộc)", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Sếp Thường", "Sếp Vương"], "amount": 50000, "note": "Đi chợ hết 50k"}, {"date": "2026-03-26", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 70000, "note": "xe kỳ"}, {"date": "2026-03-26", "content": "Đi chợ mua đồ ăn", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 190002, "note": "Đi chợ hết 190k"}, {"date": "2026-03-27", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 210000, "note": "xe a kỳ"}, {"date": "2026-03-27", "content": "Ăn bánh canh", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 430002, "note": "Đi chợ hết 430k"}, {"date": "2026-03-30", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 210000, "note": "xe a kỳ"}, {"date": "2026-03-30", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 184998, "note": "Đi chợ hết 185k"}, {"date": "2026-03-31", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 70000, "note": ""}, {"date": "2026-03-31", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 175002, "note": "Đi chợ hết 175k"}, {"date": "2026-03-31", "content": "Xe a kỳ", "payer": "", "participants": ["Trang"], "amount": 1450000, "note": ""}, {"date": "2026-04-01", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-04-02", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-04-03", "content": "Ăn trưa", "payer": "", "participants": ["Trang", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 222000, "note": "Ăn bún cá"}, {"date": "2026-04-03", "content": "Đi xe", "payer": "", "participants": ["Thuần", "Thảo"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-04-06", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-04-08", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 208002, "note": ""}, {"date": "2026-04-08", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-04-09", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 208002, "note": "đi chợ hết 208"}, {"date": "2026-04-09", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-04-10", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 300000, "note": "đi chợ hết 300k (mua mực hết 200k)"}, {"date": "2026-04-10", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-04-13", "content": "Ăn cơm hộp", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Vương"], "amount": 245000, "note": ""}, {"date": "2026-04-14", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 271998, "note": "đi chợ hết 272"}, {"date": "2026-04-14", "content": "Mua đường nước mắm", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 90000, "note": ""}, {"date": "2026-04-14", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 226002, "note": "đi chợ hết 226"}, {"date": "2026-04-15", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 250002, "note": "đi chợ hết 250"}, {"date": "2026-04-16", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 294000, "note": "đi chợ hết 294k (ăn bánh tráng)"}, {"date": "2026-04-17", "content": "Ăn chay", "payer": "", "participants": ["Thuần", "Sếp Thường"], "amount": 130000, "note": ""}, {"date": "2026-04-20", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 300000, "note": "đi chợ hết 300k (mua mực hết 200k)"}, {"date": "2026-04-20", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-04-21", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 127998, "note": "đi chợ hết 128k"}, {"date": "2026-04-21", "content": "Mua dầu ăn, nước rửa chén, hạt nêm, mỳ chính", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 130002, "note": ""}, {"date": "2026-04-22", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 298002, "note": "đi chợ hết 298k"}, {"date": "2026-04-22", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-04-24", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 208002, "note": "đi chợ hết 208k"}, {"date": "2026-04-28", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-04-28", "content": "Ăn cơm hộp", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 313002, "note": ""}, {"date": "2026-04-28", "content": "Ăn cơm hộp", "payer": "", "participants": ["Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 192000, "note": ""}, {"date": "2026-04-28", "content": "Xe a kỳ", "payer": "", "participants": ["Trang"], "amount": 1150000, "note": ""}, {"date": "2026-05-04", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-05-04", "content": "Ăn cơm hộp", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 330000, "note": ""}, {"date": "2026-05-05", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-05-05", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 244998, "note": "đi chợ hết 245k"}, {"date": "2026-05-06", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-05-06", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 640002, "note": "Sườn, thịt 340k, chả cá, riêu cua 300k (mua ở tk)"}, {"date": "2026-05-07", "content": "Đi chợ ăn bún cá", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 205002, "note": "đi chợ hết 205k"}, {"date": "2026-05-08", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-05-08", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 120000, "note": "Mua hành, tỏi, rau củ..."}, {"date": "2026-05-08", "content": "Nước mắm", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 109998, "note": ""}, {"date": "2026-05-11", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-05-11", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 315000, "note": "đi chợ hết 315k"}, {"date": "2026-05-12", "content": "Ăn cơm hộp", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 234000, "note": ""}, {"date": "2026-05-12", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-05-13", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-05-14", "content": "Mua thịt sườn ở tk", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 540000, "note": ""}, {"date": "2026-05-14", "content": "Đi xe", "payer": "", "participants": ["Kỳ", "Thuần"], "amount": 100000, "note": "xe trang"}, {"date": "2026-05-14", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 79998, "note": ""}, {"date": "2026-05-14", "content": "mua đồ Vinmart", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 109998, "note": ""}, {"date": "2026-05-18", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thảo"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-05-18", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 300000, "note": "Mua mực, cá nục..."}, {"date": "2026-05-19", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thảo"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-05-19", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 229998, "note": ""}, {"date": "2026-05-19", "content": "Dầu ăn", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 115002, "note": ""}, {"date": "2026-05-21", "content": "Đi xe", "payer": "", "participants": ["Kỳ", "Thuần"], "amount": 100000, "note": "xe trang"}, {"date": "2026-05-21", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 310002, "note": ""}, {"date": "2026-05-22", "content": "Đi xe", "payer": "", "participants": ["Kỳ", "Thuần", "Thảo"], "amount": 150000, "note": "xe trang"}, {"date": "2026-05-22", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 70002, "note": ""}, {"date": "2026-05-25", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-05-25", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 352002, "note": ""}, {"date": "2026-05-25", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Sếp Thường", "Sếp Vương"], "amount": 70000, "note": ""}, {"date": "2026-05-25", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-05-26", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 250002, "note": ""}, {"date": "2026-05-27", "content": "Cơm hộp", "payer": "", "participants": ["Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 191000, "note": ""}, {"date": "2026-05-27", "content": "Đi xe", "payer": "", "participants": ["Thuần"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-05-28", "content": "Bánh cuốn", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 282000, "note": ""}, {"date": "2026-05-29", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 340002, "note": ""}, {"date": "2026-05-29", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-05-29", "content": "Xe a kỳ", "payer": "", "participants": ["Trang"], "amount": 1250000, "note": ""}, {"date": "2026-06-01", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-06-01", "content": "đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 358001, "note": ""}, {"date": "2026-06-02", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 275002, "note": ""}, {"date": "2026-06-02", "content": "NƯớc mắm, hạt nêm", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 129997, "note": ""}, {"date": "2026-06-03", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-06-03", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "A Dương"], "amount": 50000, "note": ""}, {"date": "2026-06-04", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-06-04", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 439999, "note": ""}, {"date": "2026-06-08", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-06-08", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 150003, "note": ""}, {"date": "2026-06-09", "content": "Ăn cơm hộp", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Vương", "A Dương"], "amount": 361002, "note": "Cơm gà xối mỡ"}, {"date": "2026-06-09", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "Xe a kỳ"}, {"date": "2026-06-10", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": ""}, {"date": "2026-06-10", "content": "đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 350000, "note": "Ăn cá hấp, thịt cuốn"}, {"date": "2026-06-11", "content": "đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 275002, "note": ""}, {"date": "2026-06-11", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-06-11", "content": "Mua đường", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 45003, "note": ""}, {"date": "2026-06-12", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-06-12", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 159999, "note": ""}, {"date": "2026-06-15", "content": "Đi xe", "payer": "", "participants": ["Thuần", "Thảo"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-06-15", "content": "Ăn chay", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 276003, "note": ""}, {"date": "2026-06-16", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 304997, "note": ""}, {"date": "2026-06-17", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-06-17", "content": "Cơm hộp", "payer": "", "participants": ["Thuần", "Thảo", "A Dương"], "amount": 111999, "note": ""}, {"date": "2026-06-18", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-06-18", "content": "Cơm hộp", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 326998, "note": ""}, {"date": "2026-06-19", "content": "Mua 10kg gạo", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 164997, "note": ""}, {"date": "2026-06-19", "content": "Đi chợ ăn mùng 5", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 724997, "note": ""}, {"date": "2026-06-19", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-06-22", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-06-22", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 327999, "note": ""}, {"date": "2026-06-23", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "A Dương"], "amount": 270000, "note": ""}, {"date": "2026-06-24", "content": "đi chợ", "payer": "", "participants": ["Kỳ", "Thuần", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 260000, "note": ""}, {"date": "2026-06-24", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-06-25", "content": "Đi chợ (ăn mỳ)", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 430003, "note": ""}, {"date": "2026-06-25", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "Xe a kỳ"}, {"date": "2026-06-29", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "Xe a kỳ"}, {"date": "2026-06-29", "content": "đi chợ (ăn chay)", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 240002, "note": ""}, {"date": "2026-06-30", "content": "Mẹt gà", "payer": "", "participants": ["Trang", "Kỳ", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 574998, "note": ""}, {"date": "2026-06-30", "content": "Xe a kỳ", "payer": "", "participants": ["Trang"], "amount": 1650000, "note": ""}, {"date": "2026-07-01", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần"], "amount": 100000, "note": "xe a kỳ"}, {"date": "2026-07-01", "content": "đi chợ (bún cá)", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "A Dương"], "amount": 267000, "note": ""}, {"date": "2026-07-02", "content": "THuê xe dịch vụ (bao xe)", "payer": "", "participants": ["Trang", "Kỳ", "Thuần"], "amount": 350001, "note": ""}, {"date": "2026-07-02", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 179998, "note": ""}, {"date": "2026-07-06", "content": "Đi chợ", "payer": "", "participants": ["Kỳ", "Thuần", "Thảo", "Sếp Thường", "A Dương"], "amount": 230000, "note": ""}, {"date": "2026-07-07", "content": "Đi chợ (bánh xèo + con gà)", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "A Dương"], "amount": 670002, "note": ""}, {"date": "2026-07-08", "content": "Đi chợ", "payer": "", "participants": ["Kỳ", "Thuần", "Sếp Thường", "A Dương"], "amount": 90000, "note": ""}, {"date": "2026-07-08", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-07-09", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-07-09", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "A Dương"], "amount": 214998, "note": ""}, {"date": "2026-07-10", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "A Dương"], "amount": 304998, "note": ""}, {"date": "2026-07-10", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-07-13", "content": "Đi xe", "payer": "", "participants": ["Trang", "Thuần", "Thảo"], "amount": 150000, "note": "xe a kỳ"}, {"date": "2026-07-13", "content": "Ăn cơm hộp", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "A Dương"], "amount": 318000, "note": ""}, {"date": "2026-07-14", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-07-14", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "A Dương"], "amount": 243000, "note": ""}, {"date": "2026-07-15", "content": "Đi xe", "payer": "", "participants": ["Trang"], "amount": 50000, "note": "xe a kỳ"}, {"date": "2026-07-15", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 360003, "note": ""}, {"date": "2026-07-16", "content": "Đi xe", "payer": "", "participants": ["Kỳ"], "amount": 50000, "note": "Xe Trang"}, {"date": "2026-07-16", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương"], "amount": 310002, "note": ""}, {"date": "2026-07-17", "content": "Đi chợ", "payer": "", "participants": ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"], "amount": 415002, "note": ""}];
+const DEFAULT_MEMBERS = ["Trang", "Kỳ", "Thuần", "Thảo", "Sếp Thường", "Sếp Vương", "A Dương"];
+
+// ---------------- State ----------------
+let members = [];
+let entries = [];          // {id,date,content,payer,participants[],amount,note}
+let closedMonths = {};     // {monthKey: true}
+let deletedBuffer = null;  // {entry, timerId}
+
+// ---------------- Utils ----------------
+const fmt = n => new Intl.NumberFormat('vi-VN').format(Math.round(n||0)) + ' đ';
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2));
+const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function getTodayVN(){
+  return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Ho_Chi_Minh', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+}
+function monthKeyOf(dateStr){ return dateStr ? dateStr.slice(0,7) : ''; }
+function monthLabel(key){
+  if(!key) return '—';
+  const [y,m] = key.split('-');
+  return 'Tháng ' + parseInt(m,10) + '.' + y;
+}
+function statusMsg(t, isErr){
+  const el = document.getElementById('statusMsg');
+  el.textContent = t || '';
+  el.className = 'status-msg' + (isErr ? ' err' : '');
+  if(t){ setTimeout(()=>{ if(el.textContent===t) el.textContent=''; }, 4000); }
+}
+
+// ---------------- Storage ----------------
+function loadAll(){
+  try{ const raw = localStorage.getItem('sctc2:members'); members = raw ? JSON.parse(raw) : null; }catch(e){ members = null; }
+  if(!members || !Array.isArray(members)){ members = DEFAULT_MEMBERS.slice(); saveMembers(); }
+
+  try{ const raw = localStorage.getItem('sctc2:entries'); entries = raw ? JSON.parse(raw) : null; }catch(e){ entries = null; }
+  if(!entries || !Array.isArray(entries)){
+    entries = SEED_ENTRIES.map(e => ({ id: uid(), ...e }));
+    saveEntries();
+  }
+
+  try{ const raw = localStorage.getItem('sctc2:closedMonths'); closedMonths = raw ? JSON.parse(raw) : {}; }catch(e){ closedMonths = {}; }
+}
+function saveMembers(){ try{ localStorage.setItem('sctc2:members', JSON.stringify(members)); }catch(e){ statusMsg('Lỗi lưu thành viên.', true); } }
+function saveEntries(){ try{ localStorage.setItem('sctc2:entries', JSON.stringify(entries)); }catch(e){ statusMsg('Lỗi lưu dữ liệu.', true); } }
+function saveClosedMonths(){ try{ localStorage.setItem('sctc2:closedMonths', JSON.stringify(closedMonths)); }catch(e){ statusMsg('Lỗi lưu trạng thái chốt tháng.', true); } }
+
+// ---------------- Tabs ----------------
+function initTabs(){
+  document.querySelectorAll('nav.tabs button[role="tab"]').forEach(btn=>{
+    btn.addEventListener('click', ()=> activateTab(btn.dataset.tab));
+    btn.addEventListener('keydown', (ev)=>{
+      const tabs = Array.from(document.querySelectorAll('nav.tabs button[role="tab"]'));
+      const idx = tabs.indexOf(btn);
+      if(ev.key==='ArrowRight'){ tabs[(idx+1)%tabs.length].focus(); }
+      if(ev.key==='ArrowLeft'){ tabs[(idx-1+tabs.length)%tabs.length].focus(); }
+    });
+  });
+}
+function activateTab(name){
+  document.querySelectorAll('nav.tabs button[role="tab"]').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===name ? 'true':'false'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name==='overview') renderOverview();
+  if(name==='log') renderLog();
+  if(name==='settlement') renderSettlement();
+  if(name==='stats') renderStats();
+  if(name==='members') renderMembers();
+}
+
+// ---------------- Month list ----------------
+function allMonthKeys(){
+  const set = new Set(entries.map(e=>monthKeyOf(e.date)).filter(Boolean));
+  const cur = monthKeyOf(getTodayVN());
+  set.add(cur);
+  return Array.from(set).sort();
+}
+function populateMonthSelect(sel, keepValue){
+  const keys = allMonthKeys();
+  const prev = keepValue!==undefined ? keepValue : sel.value;
+  sel.innerHTML = keys.map(k=>`<option value="${k}">${monthLabel(k)}</option>`).join('');
+  if(keys.includes(prev)) sel.value = prev;
+  else sel.value = keys[keys.length-1];
+}
+
+// ---------------- Members ----------------
+function renderMembers(){
+  document.getElementById('membersList').innerHTML = members.map(m =>
+    `<div class="member-chip">${escapeHtml(m)}<button type="button" data-name="${escapeHtml(m)}" class="removeMemberBtn" aria-label="Xóa thành viên ${escapeHtml(m)}">✕</button></div>`
+  ).join('') || '<span class="note">Chưa có thành viên nào.</span>';
+  document.querySelectorAll('.removeMemberBtn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      members = members.filter(m=>m!==b.dataset.name);
+      saveMembers();
+      renderMembers();
+      populateFormSelects();
+      statusMsg('Đã xóa thành viên.');
+    });
+  });
+}
+function populateFormSelects(){
+  const payerSel = document.getElementById('fPayer');
+  const prevPayer = payerSel.value;
+  payerSel.innerHTML = '<option value="">— Chọn người trả —</option>' + members.map(m=>`<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+  if(members.includes(prevPayer)) payerSel.value = prevPayer;
+
+  const box = document.getElementById('fParticipants');
+  const checkedBefore = new Set(Array.from(box.querySelectorAll('input:checked')).map(i=>i.value));
+  box.innerHTML = members.map(m => `<label><input type="checkbox" value="${escapeHtml(m)}" ${checkedBefore.size? (checkedBefore.has(m)?'checked':'') : 'checked'}> ${escapeHtml(m)}</label>`).join('');
+}
+
+// ---------------- Entry form ----------------
+function resetForm(){
+  document.getElementById('editingId').value = '';
+  document.getElementById('fDate').value = getTodayVN();
+  document.getElementById('fContent').value = '';
+  document.getElementById('fPayer').value = '';
+  document.getElementById('fAmount').value = '';
+  document.getElementById('fNote').value = '';
+  document.querySelectorAll('#fParticipants input').forEach(i=>i.checked = true);
+  document.getElementById('formTitle').textContent = 'Ghi khoản chi mới';
+  document.getElementById('submitBtn').textContent = 'Lưu khoản chi';
+  document.getElementById('cancelEditBtn').style.display = 'none';
+}
+function startEdit(id){
+  const e = entries.find(x=>x.id===id);
+  if(!e) return;
+  const mk = monthKeyOf(e.date);
+  if(closedMonths[mk]){ statusMsg('Tháng đã chốt — mở lại tháng trước khi sửa.', true); return; }
+  document.getElementById('editingId').value = e.id;
+  document.getElementById('fDate').value = e.date;
+  document.getElementById('fContent').value = e.content;
+  document.getElementById('fPayer').value = e.payer || '';
+  document.getElementById('fAmount').value = e.amount;
+  document.getElementById('fNote').value = e.note || '';
+  document.querySelectorAll('#fParticipants input').forEach(i=>{ i.checked = e.participants.includes(i.value); });
+  document.getElementById('formTitle').textContent = 'Sửa khoản chi';
+  document.getElementById('submitBtn').textContent = 'Cập nhật khoản chi';
+  document.getElementById('cancelEditBtn').style.display = '';
+  activateTab('log');
+  document.getElementById('fContent').focus();
+}
+function handleFormSubmit(ev){
+  ev.preventDefault();
+  const editingId = document.getElementById('editingId').value;
+  const date = document.getElementById('fDate').value;
+  const content = document.getElementById('fContent').value.trim();
+  const payer = document.getElementById('fPayer').value;
+  const amount = parseFloat(document.getElementById('fAmount').value);
+  const note = document.getElementById('fNote').value.trim();
+  const participants = Array.from(document.querySelectorAll('#fParticipants input:checked')).map(i=>i.value);
+
+  if(!date){ statusMsg('Vui lòng chọn ngày.', true); return; }
+  if(!content){ statusMsg('Vui lòng nhập nội dung.', true); return; }
+  if(!payer){ statusMsg('Vui lòng chọn người trả.', true); return; }
+  if(!(amount > 0)){ statusMsg('Số tiền phải lớn hơn 0.', true); return; }
+  if(participants.length===0){ statusMsg('Chọn ít nhất 1 người tham gia.', true); return; }
+
+  const mk = monthKeyOf(date);
+  if(closedMonths[mk]){ statusMsg('Tháng này đã chốt — mở lại tháng trước khi thêm/sửa.', true); return; }
+
+  if(editingId){
+    const idx = entries.findIndex(x=>x.id===editingId);
+    if(idx>-1){
+      const oldMk = monthKeyOf(entries[idx].date);
+      if(closedMonths[oldMk]){ statusMsg('Khoản chi gốc thuộc tháng đã chốt.', true); return; }
+      entries[idx] = { ...entries[idx], date, content, payer, amount, note, participants };
+      statusMsg('Đã cập nhật khoản chi.');
+    }
+  } else {
+    entries.push({ id: uid(), date, content, payer, amount, note, participants });
+    statusMsg('Đã lưu khoản chi.');
+  }
+  entries.sort((a,b)=> a.date.localeCompare(b.date));
+  saveEntries();
+  resetForm();
+  renderLog();
+}
+function deleteEntry(id){
+  const idx = entries.findIndex(x=>x.id===id);
+  if(idx===-1) return;
+  const mk = monthKeyOf(entries[idx].date);
+  if(closedMonths[mk]){ statusMsg('Tháng đã chốt — không thể xóa.', true); return; }
+  if(!confirm('Xóa khoản chi này?')) return;
+  const [removed] = entries.splice(idx,1);
+  saveEntries();
+  renderLog();
+  statusMsg('Đã xóa khoản chi.');
+  showUndoToast(removed);
+}
+function showUndoToast(removedEntry){
+  if(deletedBuffer && deletedBuffer.timerId) clearTimeout(deletedBuffer.timerId);
+  const host = document.getElementById('toastHost');
+  host.innerHTML = '';
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role','status');
+  toast.innerHTML = `<span>Đã xóa khoản chi.</span>`;
+  const undoBtn = document.createElement('button');
+  undoBtn.type = 'button';
+  undoBtn.textContent = 'Hoàn tác';
+  undoBtn.addEventListener('click', ()=>{
+    entries.push(removedEntry);
+    entries.sort((a,b)=> a.date.localeCompare(b.date));
+    saveEntries();
+    renderLog();
+    host.innerHTML = '';
+    statusMsg('Đã hoàn tác xóa.');
+  });
+  toast.appendChild(undoBtn);
+  host.appendChild(toast);
+  const timerId = setTimeout(()=>{ host.innerHTML=''; }, 6000);
+  deletedBuffer = { entry: removedEntry, timerId };
+}
+
+// ---------------- Month calculations ----------------
+function monthEntries(monthKey){
+  return entries.filter(e => monthKeyOf(e.date) === monthKey);
+}
+function computeMonth(monthKey){
+  const all = monthEntries(monthKey);
+  const known = all.filter(e => e.payer);
+  const unclear = all.filter(e => !e.payer);
+  const totalAll = all.reduce((s,e)=>s+e.amount,0);
+  const totalKnown = known.reduce((s,e)=>s+e.amount,0);
+
+  const paid = {}, owed = {};
+  const participantSet = new Set();
+  known.forEach(e=>{
+    paid[e.payer] = (paid[e.payer]||0) + e.amount;
+    const share = e.amount / (e.participants.length || 1);
+    e.participants.forEach(p=>{
+      owed[p] = (owed[p]||0) + share;
+      participantSet.add(p);
+    });
+    participantSet.add(e.payer);
+  });
+  all.forEach(e=> e.participants.forEach(p=>participantSet.add(p)));
+
+  const names = Array.from(new Set([...members, ...Object.keys(paid), ...Object.keys(owed)]));
+  const balances = {};
+  names.forEach(n=>{ balances[n] = (paid[n]||0) - (owed[n]||0); });
+
+  return { all, known, unclear, totalAll, totalKnown, paid, owed, balances, names, participantSet };
+}
+
+// ---------------- Settlement algorithm (greedy min-cash-flow) ----------------
+function computeSettlement(balances){
+  const creditors = [], debtors = [];
+  Object.entries(balances).forEach(([name, v])=>{
+    if(v > 0.5) creditors.push({name, amt:v});
+    else if(v < -0.5) debtors.push({name, amt:-v});
+  });
+  creditors.sort((a,b)=>b.amt-a.amt);
+  debtors.sort((a,b)=>b.amt-a.amt);
+  const transfers = [];
+  let i=0, j=0;
+  while(i<debtors.length && j<creditors.length){
+    const pay = Math.min(debtors[i].amt, creditors[j].amt);
+    if(pay > 0.5){
+      transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: Math.round(pay) });
+    }
+    debtors[i].amt -= pay;
+    creditors[j].amt -= pay;
+    if(debtors[i].amt <= 0.5) i++;
+    if(creditors[j].amt <= 0.5) j++;
+  }
+  return transfers;
+}
+
+// ---------------- Render: Overview ----------------
+function renderOverview(){
+  const sel = document.getElementById('ovMonth');
+  populateMonthSelect(sel);
+  const mk = sel.value;
+  const data = computeMonth(mk);
+
+  document.getElementById('kpiTotal').textContent = fmt(data.totalAll);
+  document.getElementById('kpiCount').textContent = data.all.length;
+  document.getElementById('kpiMembers').textContent = data.participantSet.size;
+  const avg = data.participantSet.size ? data.totalKnown / data.participantSet.size : 0;
+  document.getElementById('kpiAvg').textContent = fmt(avg);
+
+  const statusEl = document.getElementById('ovMonthStatus');
+  const closed = !!closedMonths[mk];
+  statusEl.textContent = closed ? 'Đã chốt' : 'Đang mở';
+  statusEl.className = 'month-status ' + (closed ? 'closed' : 'open');
+
+  const warnBox = document.getElementById('ovWarnBox');
+  if(data.unclear.length>0){
+    const sum = data.unclear.reduce((s,e)=>s+e.amount,0);
+    warnBox.innerHTML = `<div class="warn-box">⚠️ ${data.unclear.length} khoản chi (${fmt(sum)}) chưa rõ người trả — không được tính vào bảng cân đối / quyết toán bên dưới cho đến khi bạn bổ sung.</div>`;
+  } else {
+    warnBox.innerHTML = '';
+  }
+
+  const body = document.getElementById('balanceBody');
+  const rows = data.names.filter(n => (data.paid[n]||0)>0 || (data.owed[n]||0)>0);
+  if(rows.length===0){
+    body.innerHTML = `<tr><td colspan="5" class="empty-state">Chưa có dữ liệu đã xác định người trả cho tháng này.</td></tr>`;
+  } else {
+    body.innerHTML = rows.map(name=>{
+      const p = data.paid[name]||0, o = data.owed[name]||0, diff = p-o;
+      const cls = diff>0.5?'pos':diff<-0.5?'neg':'zero';
+      const label = diff>0.5?`Được nhận lại ${fmt(diff)}`:diff<-0.5?`Cần đóng thêm ${fmt(-diff)}`:'Đã cân bằng';
+      return `<tr>
+        <td data-label="Thành viên">${escapeHtml(name)}</td>
+        <td data-label="Đã trả" class="num">${fmt(p)}</td>
+        <td data-label="Phần phải chịu" class="num">${fmt(o)}</td>
+        <td data-label="Chênh lệch" class="num">${fmt(diff)}</td>
+        <td data-label="Kết luận"><span class="pill ${cls}">${label}</span></td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+// ---------------- Render: Log ----------------
+function renderLog(){
+  populateFormSelects();
+  const monthSel = document.getElementById('logMonthFilter');
+  const keys = allMonthKeys();
+  const prevVal = monthSel.value || 'all';
+  monthSel.innerHTML = '<option value="all">Tất cả</option>' + keys.map(k=>`<option value="${k}">${monthLabel(k)}</option>`).join('');
+  monthSel.value = (prevVal==='all' || keys.includes(prevVal)) ? prevVal : 'all';
+
+  const search = (document.getElementById('logSearch').value||'').trim().toLowerCase();
+
+  let shown = entries.slice();
+  if(monthSel.value !== 'all') shown = shown.filter(e=>monthKeyOf(e.date)===monthSel.value);
+  if(search) shown = shown.filter(e => e.content.toLowerCase().includes(search) || (e.payer||'').toLowerCase().includes(search));
+  shown.sort((a,b)=> a.date.localeCompare(b.date));
+
+  const body = document.getElementById('logBody');
+  if(shown.length===0){
+    body.innerHTML = `<tr><td colspan="6" class="empty-state">Không có khoản chi nào khớp.</td></tr>`;
+  } else {
+    body.innerHTML = shown.map(e=>{
+      const locked = !!closedMonths[monthKeyOf(e.date)];
+      return `<tr>
+        <td data-label="Ngày">${e.date||''}</td>
+        <td data-label="Nội dung">${escapeHtml(e.content)}</td>
+        <td data-label="Người trả">${e.payer ? escapeHtml(e.payer) : '<span class="note">(chưa rõ)</span>'}</td>
+        <td data-label="Tham gia">${e.participants.map(escapeHtml).join(', ')}</td>
+        <td data-label="Số tiền" class="num">${fmt(e.amount)}</td>
+        <td data-label="Sửa/Xóa" class="actions-cell">
+          <button type="button" class="icon-btn editBtn" data-id="${e.id}" aria-label="Sửa khoản chi ${escapeHtml(e.content)}" ${locked?'disabled':''}>Sửa</button>
+          <button type="button" class="icon-btn danger delBtn" data-id="${e.id}" aria-label="Xóa khoản chi ${escapeHtml(e.content)}" ${locked?'disabled':''}>Xóa</button>
+        </td>
+      </tr>`;
+    }).join('');
+    body.querySelectorAll('.editBtn').forEach(b=>b.addEventListener('click', ()=>startEdit(b.dataset.id)));
+    body.querySelectorAll('.delBtn').forEach(b=>b.addEventListener('click', ()=>deleteEntry(b.dataset.id)));
+  }
+  document.getElementById('logTotal').textContent = fmt(shown.reduce((s,e)=>s+e.amount,0));
+}
+
+// ---------------- Render: Settlement ----------------
+function renderSettlement(){
+  const sel = document.getElementById('stMonth');
+  populateMonthSelect(sel);
+  const mk = sel.value;
+  const data = computeMonth(mk);
+  const closed = !!closedMonths[mk];
+
+  const statusEl = document.getElementById('stMonthStatus');
+  statusEl.textContent = closed ? 'Đã chốt' : 'Đang mở';
+  statusEl.className = 'month-status ' + (closed ? 'closed' : 'open');
+
+  document.getElementById('closeMonthBtn').style.display = closed ? 'none' : '';
+  document.getElementById('reopenMonthBtn').style.display = closed ? '' : 'none';
+
+  const warnBox = document.getElementById('stWarnBox');
+  if(data.unclear.length>0){
+    const sum = data.unclear.reduce((s,e)=>s+e.amount,0);
+    warnBox.innerHTML = `<div class="warn-box">⚠️ ${data.unclear.length} khoản chi (${fmt(sum)}) chưa rõ người trả — đã loại khỏi quyết toán cuối tháng.</div>`;
+  } else {
+    warnBox.innerHTML = '';
+  }
+
+  document.getElementById('stTotal').textContent = fmt(data.totalKnown) + (data.unclear.length ? ` (đã trừ ${fmt(data.totalAll-data.totalKnown)} chưa rõ người trả)` : '');
+
+  const rows = data.names.filter(n => (data.paid[n]||0)>0 || (data.owed[n]||0)>0);
+  const detailBody = document.getElementById('stDetailBody');
+  detailBody.innerHTML = rows.length ? rows.map(name=>{
+    const p=data.paid[name]||0, o=data.owed[name]||0, diff=p-o;
+    return `<tr>
+      <td data-label="Thành viên">${escapeHtml(name)}</td>
+      <td data-label="Đã trả" class="num">${fmt(p)}</td>
+      <td data-label="Phần phải chịu" class="num">${fmt(o)}</td>
+      <td data-label="Chênh lệch" class="num">${fmt(diff)}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="4" class="empty-state">Chưa có dữ liệu.</td></tr>`;
+
+  const transfers = computeSettlement(data.balances);
+  const list = document.getElementById('transferList');
+  list.innerHTML = transfers.length ? transfers.map(t =>
+    `<li class="transfer-item"><span class="who">${escapeHtml(t.from)} → ${escapeHtml(t.to)}</span><span class="amt">${fmt(t.amount)}</span></li>`
+  ).join('') : `<li class="empty-state">Không cần chuyển khoản nào — mọi người đã cân bằng.</li>`;
+
+  window.__lastTransfers = { monthKey: mk, transfers, total: data.totalKnown };
+}
+
+document.addEventListener('click', (ev)=>{
+  if(ev.target && ev.target.id === 'copySettlementBtn'){
+    const t = window.__lastTransfers;
+    if(!t) return;
+    let text = `Quyết toán ${monthLabel(t.monthKey)} — Tổng chi: ${fmt(t.total)}\n`;
+    if(t.transfers.length===0) text += 'Mọi người đã cân bằng, không cần chuyển khoản.';
+    else t.transfers.forEach(tr => text += `${tr.from} chuyển cho ${tr.to}: ${fmt(tr.amount)}\n`);
+    navigator.clipboard?.writeText(text).then(()=>statusMsg('Đã sao chép kết quả quyết toán.'))
+      .catch(()=>statusMsg('Không thể sao chép tự động — vui lòng chọn và copy thủ công.', true));
+  }
+  if(ev.target && ev.target.id === 'closeMonthBtn'){
+    const mk = document.getElementById('stMonth').value;
+    closedMonths[mk] = true;
+    saveClosedMonths();
+    renderSettlement();
+    statusMsg('Đã chốt ' + monthLabel(mk) + '.');
+  }
+  if(ev.target && ev.target.id === 'reopenMonthBtn'){
+    const mk = document.getElementById('stMonth').value;
+    delete closedMonths[mk];
+    saveClosedMonths();
+    renderSettlement();
+    statusMsg('Đã mở lại ' + monthLabel(mk) + '.');
+  }
+});
+
+// ---------------- Render: Stats ----------------
+function renderStats(){
+  const map = {};
+  entries.forEach(e=>{
+    const k = monthKeyOf(e.date);
+    if(!map[k]) map[k] = {count:0, total:0, participants:new Set()};
+    map[k].count++;
+    map[k].total += e.amount;
+    e.participants.forEach(p=>map[k].participants.add(p));
+  });
+  const keys = Object.keys(map).sort();
+  const body = document.getElementById('statsBody');
+  body.innerHTML = keys.length ? keys.map(k=>{
+    const d = map[k];
+    const avg = d.participants.size ? d.total/d.participants.size : 0;
+    return `<tr>
+      <td data-label="Tháng">${monthLabel(k)}</td>
+      <td data-label="Tổng chi thực tế" class="num">${fmt(d.total)}</td>
+      <td data-label="Số khoản chi" class="num">${d.count}</td>
+      <td data-label="TB mỗi người" class="num">${fmt(avg)}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="4" class="empty-state">Chưa có dữ liệu.</td></tr>`;
+
+  const chart = document.getElementById('barChart');
+  const maxTotal = Math.max(1, ...keys.map(k=>map[k].total));
+  chart.innerHTML = keys.map(k=>{
+    const h = Math.max(2, Math.round((map[k].total/maxTotal)*160));
+    return `<div class="bar-col">
+      <div class="bar-value">${new Intl.NumberFormat('vi-VN',{notation:'compact'}).format(map[k].total)}</div>
+      <div class="bar" style="height:${h}px;"></div>
+      <div class="bar-label">${monthLabel(k).replace('Tháng ','T')}</div>
+    </div>`;
+  }).join('');
+}
+
+// ---------------- Export / Import ----------------
+function exportJson(){
+  const payload = { members, entries, closedMonths, exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  triggerDownload(blob, 'so-chi-tieu-chung-' + getTodayVN() + '.json');
+  statusMsg('Đã xuất file JSON.');
+}
+function csvEscape(v){
+  const s = String(v ?? '');
+  if(/[",\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+  return s;
+}
+function exportCsv(){
+  const header = ['Ngày','Nội dung','Người trả','Người tham gia','Số tiền','Ghi chú'];
+  const lines = [header.join(',')];
+  entries.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
+    lines.push([e.date, e.content, e.payer, e.participants.join('; '), e.amount, e.note||''].map(csvEscape).join(','));
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], {type:'text/csv;charset=utf-8'});
+  triggerDownload(blob, 'so-chi-tieu-chung-' + getTodayVN() + '.csv');
+  statusMsg('Đã xuất file CSV.');
+}
+function triggerDownload(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function importFromFile(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      if(file.name.toLowerCase().endsWith('.json')){
+        const data = JSON.parse(reader.result);
+        if(!Array.isArray(data.entries)) throw new Error('invalid');
+        if(!confirm('Nhập file này sẽ THAY THẾ toàn bộ dữ liệu hiện tại. Tiếp tục?')) return;
+        members = Array.isArray(data.members) ? data.members : DEFAULT_MEMBERS.slice();
+        entries = data.entries.map(e => ({
+          id: e.id || uid(), date: e.date, content: String(e.content||''),
+          payer: String(e.payer||''), participants: Array.isArray(e.participants)?e.participants:[],
+          amount: Number(e.amount)||0, note: String(e.note||'')
+        }));
+        closedMonths = data.closedMonths && typeof data.closedMonths==='object' ? data.closedMonths : {};
+      } else {
+        const text = reader.result;
+        const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(r=>r.trim());
+        rows.shift();
+        if(!confirm('Nhập file này sẽ THAY THẾ toàn bộ dữ liệu hiện tại. Tiếp tục?')) return;
+        const parsed = rows.map(line=>{
+          const cols = parseCsvLine(line);
+          return { id: uid(), date: cols[0], content: cols[1], payer: cols[2],
+            participants: (cols[3]||'').split(';').map(s=>s.trim()).filter(Boolean),
+            amount: Number(cols[4])||0, note: cols[5]||'' };
+        });
+        entries = parsed;
+      }
+      saveMembers(); saveEntries(); saveClosedMonths();
+      renderAllTabs();
+      statusMsg('Đã nhập dữ liệu từ file.');
+    }catch(err){
+      statusMsg('File không hợp lệ, không thể nhập.', true);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+function parseCsvLine(line){
+  const out = []; let cur=''; let inQ=false;
+  for(let i=0;i<line.length;i++){
+    const c = line[i];
+    if(inQ){
+      if(c==='"' && line[i+1]==='"'){ cur+='"'; i++; }
+      else if(c==='"'){ inQ=false; }
+      else cur+=c;
+    } else {
+      if(c==='"') inQ=true;
+      else if(c===','){ out.push(cur); cur=''; }
+      else cur+=c;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+// ---------------- Reset ----------------
+function resetAll(){
+  if(!confirm('Xóa toàn bộ dữ liệu hiện tại và nạp lại đúng dữ liệu gốc? Các khoản bạn tự nhập/sửa sẽ mất.')) return;
+  members = DEFAULT_MEMBERS.slice();
+  entries = SEED_ENTRIES.map(e => ({ id: uid(), ...e }));
+  closedMonths = {};
+  saveMembers(); saveEntries(); saveClosedMonths();
+  renderAllTabs();
+  statusMsg('Đã nạp lại dữ liệu gốc.');
+}
+
+function renderAllTabs(){
+  renderMembers();
+  populateFormSelects();
+  resetForm();
+  renderOverview();
+  renderLog();
+  renderSettlement();
+  renderStats();
+}
+
+// ---------------- Init ----------------
+function init(){
+  initTabs();
+  loadAll();
+  document.getElementById('entryForm').addEventListener('submit', handleFormSubmit);
+  document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+  document.getElementById('memberForm').addEventListener('submit', (ev)=>{
+    ev.preventDefault();
+    const input = document.getElementById('newMemberName');
+    const name = input.value.trim();
+    if(!name){ statusMsg('Vui lòng nhập tên.', true); return; }
+    if(members.includes(name)){ statusMsg('Thành viên đã có trong danh sách.', true); return; }
+    members.push(name);
+    input.value = '';
+    saveMembers();
+    renderMembers();
+    populateFormSelects();
+    statusMsg('Đã thêm thành viên.');
+  });
+  document.getElementById('logMonthFilter').addEventListener('change', renderLog);
+  document.getElementById('logSearch').addEventListener('input', renderLog);
+  document.getElementById('ovMonth').addEventListener('change', renderOverview);
+  document.getElementById('stMonth').addEventListener('change', renderSettlement);
+  document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
+  document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+  document.getElementById('importFile').addEventListener('change', (ev)=>{
+    const file = ev.target.files[0];
+    if(file) importFromFile(file);
+    ev.target.value = '';
+  });
+  document.getElementById('resetAllBtn').addEventListener('click', resetAll);
+
+  resetForm();
+  populateFormSelects();
+  renderOverview();
+  renderLog();
+  renderSettlement();
+  renderStats();
+  renderMembers();
+}
+init();
+</script>
+</body>
+</html>
